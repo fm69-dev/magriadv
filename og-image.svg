@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g1" cx="85%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#c8a96e" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="10%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#c8a96e" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#111318" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sfondo -->
+  <rect width="1200" height="630" fill="#111318"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+
+  <!-- Linea oro sinistra -->
+  <rect x="80" y="180" width="3" height="200" fill="#c8a96e" opacity=".5"/>
+
+  <!-- Logo -->
+  <text x="110" y="310" font-family="Montserrat,system-ui,sans-serif" font-weight="300" font-size="100" fill="#ffffff" letter-spacing="-3">Magrì</text>
+  <text x="110" y="420" font-family="Montserrat,system-ui,sans-serif" font-weight="600" font-size="100" fill="#c8a96e" letter-spacing="2">ADV</text>
+
+  <!-- Separatore -->
+  <rect x="80" y="460" width="440" height="1" fill="#c8a96e" opacity=".3"/>
+
+  <!-- Payoff -->
+  <text x="110" y="500" font-family="Montserrat,system-ui,sans-serif" font-weight="400" font-size="26" fill="rgba(255,255,255,.55)" letter-spacing="1">Dalle strade al digitale.</text>
+
+  <!-- Servizi -->
+  <text x="110" y="555" font-family="Montserrat,system-ui,sans-serif" font-weight="300" font-size="20" fill="rgba(255,255,255,.28)" letter-spacing="0.5">Siti web · Cartellonistica · Advertising online</text>
+
+  <!-- Dominio in basso a destra -->
+  <text x="1120" y="595" font-family="Montserrat,system-ui,sans-serif" font-weight="500" font-size="18" fill="rgba(255,255,255,.25)" text-anchor="end" letter-spacing="0.5">www.magriadv.com</text>
+</svg>
