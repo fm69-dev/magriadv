@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/feasibility", "destination": "/feasibility.html" },
+    { "source": "/feasibility/", "destination": "/feasibility.html" }
+  ]
+}
