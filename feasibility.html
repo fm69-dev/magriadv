@@ -869,7 +869,44 @@ Allego ${photos.length} foto. Fornisci il Verdetto Finale completo.`
               <div style={{ marginTop: 12, display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {btn("▶ ASCOLTA", () => speak(fase1Text), { variant: "ghost", small: true })}
                 {btn("■ STOP", stopSpeak, { variant: "ghost", small: true })}
+                {btn("📋 COPIA", () => {
+                  navigator.clipboard.writeText(fase1Text).catch(() => {
+                    const ta = document.createElement("textarea");
+                    ta.value = fase1Text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                  });
+                }, { variant: "ghost", small: true })}
                 {semaforo !== "🔴" && btn("PROCEDI →", () => setStep(3), { variant: "outline", small: true })}
+                {semaforo !== "🔴" && (
+                  <div style={{ marginTop: 14, width: "100%" }}>
+                    <label htmlFor="photo-input-early" style={{
+                      display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
+                      padding: "11px", borderRadius: 8, cursor: "pointer",
+                      background: "transparent", border: `1px dashed ${C.goldEdge}`, color: C.textMid,
+                      fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: 1.5,
+                    }}>
+                      📷 CARICA FOTO GIÀ ORA (opzionale)
+                    </label>
+                    <input id="photo-input-early" type="file" accept="image/*" capture="environment" multiple
+                      onChange={handlePhoto} style={{ display: "none" }} />
+                    {photos.length > 0 && (
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+                        {photos.map((p, i) => (
+                          <div key={i} style={{ position: "relative" }}>
+                            <img src={p.url} alt="" style={{ width: 64, height: 48, objectFit: "cover", borderRadius: 6, border: `1px solid ${C.goldEdge}` }} />
+                            <button onClick={() => setPhotos(prev => prev.filter((_, j) => j !== i))} style={{
+                              position: "absolute", top: -6, right: -6, width: 16, height: 16, borderRadius: "50%",
+                              background: C.red, color: "#fff", border: "none", fontSize: 9, cursor: "pointer",
+                            }}>✕</button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             )}
           </Panel>
@@ -1003,6 +1040,16 @@ Allego ${photos.length} foto. Fornisci il Verdetto Finale completo.`
               <div style={{ marginTop: 12, display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {btn("▶ ASCOLTA", () => speak(verdetto), { variant: "ghost", small: true })}
                 {btn("■ STOP", stopSpeak, { variant: "ghost", small: true })}
+                {btn("📋 COPIA", () => {
+                  navigator.clipboard.writeText(verdetto).catch(() => {
+                    const ta = document.createElement("textarea");
+                    ta.value = verdetto;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                  });
+                }, { variant: "ghost", small: true })}
                 {(esito === "GO" || esito === "COND") && btn("MOCKUP →", () => setStep(6), { variant: "outline", small: true })}
               </div>
             )}
